@@ -2,7 +2,7 @@ Welcome to the fa25-the-shire wiki!
 
 ### Project Documentation
 * [Database Schema](https://github.com/Keys-481/fa25-the-shire/wiki/Database-Schema)
-* Backend
+* [Backend](https://github.com/Keys-481/fa25-the-shire/wiki/Backend)
   * API Routes
 * Frontend
   * Component Hierarchy

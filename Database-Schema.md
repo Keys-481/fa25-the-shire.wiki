@@ -1,4 +1,3 @@
-# Database Schema
 This document provides an overview of the application's database structure, including tables, columns, relationships and data types, and constraints.
 
 ---

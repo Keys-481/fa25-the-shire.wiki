@@ -8,5 +8,6 @@ Welcome to the fa25-the-shire wiki!
   * [Component Hierarchy](https://github.com/Keys-481/fa25-the-shire/wiki/Component-Hierarchy)
 * [Definition of Done](https://github.com/Keys-481/fa25-the-shire/wiki/Definition-of-Done)
 * [Testing Strategy](https://github.com/Keys-481/fa25-the-shire/wiki/Testing-Strategy)
+* [Permissions & Access Control](https://github.com/Keys-481/fa25-the-shire/wiki/Permissions-&-Access-Control)
 
 

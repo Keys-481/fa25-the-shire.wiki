@@ -100,8 +100,9 @@ This document provides an overview of the application's database structure, incl
 |--------|------|-------|
 | semester_id | integer | Primary Key, auto-increment |
 | semester_name | varchar(50) | NOT NULL, e.g., `Fall 2025` |
-| start_date | date | NOT NULL |
-| end_date | date | NOT NULL |
+| semester_type | enum | 'FA', 'SP', 'SU' |
+| sem_start_date | date | NOT NULL |
+| sem_end_date | date | NOT NULL |
 
 ### `certificates`
 | Column | Type | Notes |

@@ -150,7 +150,7 @@ This document provides an overview of the application's database structure, incl
 | student_id | integer | FK → `students.student_id`, NOT NULL |
 | course_id | integer | FK → `courses.course_id`, NOT NULL |
 | semester_id | integer | FK → `semesters.semester_id`, NOT NULL |
-| grade | enum | `A`, `B`, `C`, `D`, `F`, `W` |
+| grade | enum | 'A+','A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F', 'W' |
 
 ### `degree_plan_comments`
 | Column | Type | Notes |
@@ -188,12 +188,12 @@ This document provides an overview of the application's database structure, incl
 | prereq_course_id | integer | FK → `courses.course_id`, NOT NULL |
 - **Primary Key**: `(course_id, prereq_course_id)`
 
-### `semester_offerings`
+### `course_offerings`
 | Column | Type | Notes |
 |--------|------|-------|
 | course_id | varchar(20) | FK → `courses.course_id`, NOT NULL |
-| semester_id | integer | FK → `semesters.semester_id`, NOT NULL |
-- **Primary Key**: `(course_id, semester_id)`
+| semester_type | enum | 'FA', 'SP', 'SU', NOT NULL |
+- **Primary Key**: `(course_id, semester_type)`
 
 ---
 

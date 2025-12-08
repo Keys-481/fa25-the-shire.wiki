@@ -11,6 +11,7 @@
 * `backend/tests/` – Jest test files for models and routes.
 * `database/schema.sql` & `database/seeds.sql` – Define the database schema and initial mock data, respectively.
 * `backend/server.js` - Backend entry point, sets up Express, connects routes, and starts the server.
+* `backend/utils/ & backend/middleware/` - Backend authentication middleware that verifies user tokens and roles.
 
 ## Setup
 1. Install dependencies:

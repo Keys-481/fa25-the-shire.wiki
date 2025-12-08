@@ -63,6 +63,9 @@ This document provides an overview of the application's database structure, incl
 * 
 * 
 * 
+* 
+* 
+* 
 
 ## Core User and Access Management
 

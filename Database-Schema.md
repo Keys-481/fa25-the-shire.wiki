@@ -324,6 +324,7 @@ This document provides an overview of the application's database structure, incl
 
 ### `graduation_application`
 | Column | Type | Notes |
+|--------|------|-------|
 | application_id | integer | Primary Key, auto-increment |
 | student_id | integer | FK → `students.student_id`, NOT NULL |
 | program_id | integer | FK → `programs.program_id` |

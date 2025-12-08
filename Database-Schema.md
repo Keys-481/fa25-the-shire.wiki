@@ -2,6 +2,68 @@ This document provides an overview of the application's database structure, incl
 
 ---
 
+## Custom Enums
+
+### `grade`
+* A+
+* A
+* A-
+* B+
+* B
+* B-
+* C+
+* C
+* C-
+* D+
+* D
+* D-
+* F
+* W
+
+### `program_type`
+* masters
+* certificate
+* undergraduate
+
+### `requirement_type`
+* core
+* elective
+* culminating_activity
+* portfolio
+* thesis
+* research
+* misc
+
+### `cert_status`
+* in_progress
+* completed
+
+### `role_name`
+* admin
+* advisor
+* student
+* accounting
+
+### `semester_type`
+* FA
+* SP
+* SU
+
+### `course_status`
+* Unplanned
+* Planned
+* In Progress
+* Completed
+* Dropped
+* Failed
+* Withdrawn
+
+### `permission_name`
+* 
+* 
+* 
+* 
+
 ## Core User and Access Management
 
 ### `users`
@@ -10,9 +72,11 @@ This document provides an overview of the application's database structure, incl
 | user_id | integer | Primary Key, auto-increment |
 | password_hash | varchar(255) | NOT NULL, hashed password |
 | email | varchar(255) | NOT NULL, UNIQUE |
-| phone | varchar(20) | UNIQUE|
+| phone_number | varchar(20) | UNIQUE|
 | first_name | varchar(50) | NOT NULL |
 | last_name | varchar(50) | NOT NULL |
+| public_id | varchar(9) | UNIQUE NOT NULL |
+| default_view | integer | references roles (role_id) |
 
 ### `roles`
 | Column | Type | Notes |
@@ -50,6 +114,11 @@ This document provides an overview of the application's database structure, incl
 | grant_or_revoke | boolean | `true` = grant extra, `false` = revoke, NOT NULL |
 - **Primary Key**: `(user_id, permission_id)`  
 - Allows per-user permission overrides beyond roles.
+
+### `user_settings`
+| Column | Type | Notes |
+|--------|------|-------|
+| user_id | integer | 
 
 ---
 

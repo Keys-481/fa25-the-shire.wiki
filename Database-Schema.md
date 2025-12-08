@@ -59,13 +59,29 @@ This document provides an overview of the application's database structure, incl
 * Withdrawn
 
 ### `permission_name`
-* 
-* 
-* 
-* 
-* 
-* 
-* 
+* view_all_students
+* view_assigned_students
+* view_own_data
+* edit_degree_plan
+* comment_create
+* comment_edit
+* comment_delete
+* enrollment_reporting
+* graduation_reporting
+* user_create
+* user_modify
+* user_delete
+* user_grant_permissions
+* course_create
+* course_modify
+* course_delete
+
+### `grad_status`
+* Not Applied
+* Applied
+* Under Review
+* Approved
+* Rejected
 
 ## Core User and Access Management
 
@@ -85,13 +101,13 @@ This document provides an overview of the application's database structure, incl
 | Column | Type | Notes |
 |--------|------|-------|
 | role_id | integer | Primary Key, auto-increment |
-| role_name | enum | `admin`, `advisor`, `student`, `accounting`, NOT NULL, UNIQUE |
+| role_name | enum | `role_name` enum, NOT NULL, UNIQUE |
 
 ### `permissions`
 | Column | Type | Notes |
 |--------|------|-------|
 | permission_id | integer | Primary Key, auto-increment |
-| permission_name | enum | `view_all_students`, `edit_degree_plan`, `enrollment_reporting`, `graduation_reporting`, `comment_create`, `comment_edit`, `comment_delete`, NOT NULL, UNIQUE |
+| permission_name | enum | `permission_name` enum, NOT NULL, UNIQUE |
 
 ### `role_permissions`
 | Column | Type | Notes |
@@ -121,7 +137,10 @@ This document provides an overview of the application's database structure, incl
 ### `user_settings`
 | Column | Type | Notes |
 |--------|------|-------|
-| user_id | integer | 
+| user_id | integer | FK → `users.user_id`, NOT NULL |
+| theme | varchar(20) | NOT NULL, default `light` |
+| font_size_change | varchar(10) | NOT NULL, default `0px` |
+| font_family | varchar(100) | NOT NULL, default `Arial, sans-serif` |
 
 ---
 
@@ -131,9 +150,8 @@ This document provides an overview of the application's database structure, incl
 | Column | Type | Notes |
 |--------|------|-------|
 | student_id | integer | Primary Key, auto-increment |
-| school_student_id | varchar(9) | Official student ID, UNIQUE |
+| school_student_id | varchar(9) | Official student ID, FK → `users.public_id`, UNIQUE |
 | user_id | integer | Unique, FK → `users.user_id`, NOT NULL |
-| program_id | integer | FK → `programs.program_id`, NOT NULL |
 
 ### `advisors`
 | Column | Type | Notes |
@@ -157,7 +175,7 @@ This document provides an overview of the application's database structure, incl
 |--------|------|-------|
 | program_id | integer | Primary Key, auto-increment |
 | program_name | varchar(255) | NOT NULL |
-| program_type | enum | `masters`, `certificate`, `undergraduate`, NOT NULL |
+| program_type | enum | `program_type` enum, NOT NULL |
 
 ### `courses`
 | Column | Type | Notes |
@@ -181,6 +199,8 @@ This document provides an overview of the application's database structure, incl
 |--------|------|-------|
 | certificate_id | integer | Primary Key, auto-increment |
 | certificate_name | varchar(255) | NOT NULL |
+| certificate_short_name | varchar(50) | UNIQUE NOT NULL |
+| program_id | integer | FK → programs.program_id |
 
 ---
 
@@ -191,10 +211,11 @@ This document provides an overview of the application's database structure, incl
 |--------|------|-------|
 | requirement_id | integer | Primary Key, auto-increment |
 | program_id | integer | FK → `programs.program_id`, NOT NULL |
-| requirement_type | enum | `core`, `culminating_activity`, `portfolio`, `thesis`, `elective`, NOT NULL |
-| description | text | NOT NULL |
+| requirement_type | enum | `requirement_type` enum, NOT NULL |
+| req_description | text | NOT NULL |
 | required_credits | integer | NOT NULL |
 | parent_requirement_id | integer | FK → `program_requirements.requirement_id` |
+| display_order | integer | NOT NULL, default `0` |
 
 ### `requirement_courses`
 | Column | Type | Notes |
@@ -211,9 +232,12 @@ This document provides an overview of the application's database structure, incl
 | Column | Type | Notes |
 |--------|------|-------|
 | plan_id | integer | Primary Key, auto-increment |
+| program_id | integer | FK → `programs.program_id`, NOT NULL |
 | student_id | integer | FK → `students.student_id`, NOT NULL |
 | course_id | integer | FK → `courses.course_id`, NOT NULL |
 | semester_id | integer | FK → `semesters.semester_id`, NOT NULL |
+| catalog_year | varchar(9) | NOT NULL |
+| course_status | enum | `course_status` enum |
 
 ### `enrollments`
 | Column | Type | Notes |
@@ -222,7 +246,7 @@ This document provides an overview of the application's database structure, incl
 | student_id | integer | FK → `students.student_id`, NOT NULL |
 | course_id | integer | FK → `courses.course_id`, NOT NULL |
 | semester_id | integer | FK → `semesters.semester_id`, NOT NULL |
-| grade | enum | 'A+','A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'F', 'W' |
+| grade | enum | `grade` enum |
 
 ### `degree_plan_comments`
 | Column | Type | Notes |
@@ -234,18 +258,28 @@ This document provides an overview of the application's database structure, incl
 | created_at | timestamp | NOT NULL, default current_timestamp |
 | updated_at | timestamp | NOT NULL, default current_timestamp |
 
+### `student_programs`
+| Column | Type | Notes |
+| student_id | integer | FK → `students.student_id` |
+| program_id | integer | FK → `program.program_id` |
+- **Primary Key**: `(student_id, program_id)`
+
 ---
 
 ## Notifications
 
-### `notifications`
+### `comment_notifications`
 | Column | Type | Notes |
 |--------|------|-------|
 | notification_id | integer | Primary Key, auto-increment |
-| user_id | integer | FK → `users.user_id`, NOT NULL |
-| message | text | NOT NULL |
-| type | enum | `info`, `warning`, `alert`, NOT NULL |
-| is_persistent | boolean | TRUE if the notification should remain until dismissed |
+| recipient_id | integer | FK → `users.user_id`, NOT NULL |
+| triggered_by | integer | FK → `users.user_id`, NOT NULL |
+| title | text | title of notification |
+| notif_message | text | NOT NULL |
+| comment_id | integer | FK → `degree_plan_comments.comment_id`, NOT NULL |
+| program_id | integer | FK → `programs.program_id`, NOT NULL |
+| student_id | integer | FK → `students.student_id`, NOT NULL |
+| school_student_id | varchar(9) | FK → `students.school_student_id`, NOT NULL |
 | created_at | timestamp | NOT NULL, default current_timestamp |
 | read_at | timestamp | Timestamp of when the user read the notification |
 
@@ -264,7 +298,7 @@ This document provides an overview of the application's database structure, incl
 | Column | Type | Notes |
 |--------|------|-------|
 | course_id | varchar(20) | FK → `courses.course_id`, NOT NULL |
-| semester_type | enum | 'FA', 'SP', 'SU', NOT NULL |
+| semester_type | enum | `semester_type` enum NOT NULL |
 - **Primary Key**: `(course_id, semester_type)`
 
 ---
@@ -285,3 +319,14 @@ This document provides an overview of the application's database structure, incl
 | certificate_id | integer | FK → `certificates.certificate_id`, NOT NULL |
 | status | enum | `in_progress`, `completed`, NOT NULL |
 - **Primary Key**: `(student_id, certificate_id)`
+
+## Graduates
+
+### `graduation_application`
+| Column | Type | Notes |
+| application_id | integer | Primary Key, auto-increment |
+| student_id | integer | FK → `students.student_id`, NOT NULL |
+| program_id | integer | FK → `programs.program_id` |
+| grad_status | enum | `grad_status` enum |
+| applied_at | timestamp w/ time zone | application timestamp, NOT NULL |
+| status_updated_at | timestamp w/ time zone | application status update timestamp, NOT NULL |

@@ -14,6 +14,13 @@
 * `backend/utils/ & backend/middleware/` - Backend authentication middleware that verifies user tokens and roles.
 
 ## Setup
+It is recommended to build the entire project if you want to do frontend or backend development/testing. To do so, go to the project root and run:
+```
+npm run dev
+```
+
+Otherwise, if you want to only build the frontend, continue with the steps below.
+
 1. Install dependencies:
 ```
 npm install
